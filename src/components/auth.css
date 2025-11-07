@@ -1,0 +1,79 @@
+/* src/styles/auth.css */
+
+.auth-form {
+  width: 420px;
+  background: #fff;
+  padding: 50px 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(235, 97, 164, 0.2);
+  animation: fadeIn 0.4s ease;
+  margin-top: 150px;
+}
+
+.form-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #eb61a4;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #000;
+}
+
+.form-input {
+  border-radius: 10px !important;
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.form-input:hover {
+  border-color: #eb61a4;
+}
+
+.form-button {
+  background-color: #eb61a4 !important;
+  border: none;
+  border-radius: 10px;
+  height: 42px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.form-button:hover {
+  background-color: #d95093 !important;
+  transform: translateY(-2px);
+}
+
+.form-link {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.form-link:hover {
+  color: #eb61a4;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-form {
+    width: 90%;
+    padding: 35px 25px;
+  }
+}

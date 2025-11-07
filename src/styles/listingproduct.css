@@ -1,0 +1,131 @@
+/* ===== LISTING PAGE (Danh sách sản phẩm) ===== */
+.listing-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 150px 16px 80px; /* cách 2 lề ~1–1.5cm */
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  background: #fff;
+}
+
+/* HEADER: breadcrumb + title + sort */
+.listing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.listing-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ===== Breadcrumb ===== */
+.listing-breadcrumb {
+  font-size: 13px;
+  color: #999;
+}
+
+.bc-parent {
+  color: #999;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bc-parent:hover {
+  color: #d02a82;
+  text-decoration: underline;
+}
+
+.bc-sep {
+  color: #999;
+  margin: 0 4px;
+}
+
+.bc-current {
+  color: #999;
+  margin: 0 4px;
+}
+
+/* ===== Title lớn bên dưới ===== */
+.page-title {
+  margin: 0;
+  font-weight: 100;
+  font-size: 26px;
+  /* letter-spacing: 0.08em; */
+  color: #901414;
+  text-transform: uppercase;
+}
+
+/* ===== Sort bên phải ===== */
+.listing-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ===== Filter bên trái ===== */
+.listing-filter > * {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eee;
+}
+
+/* ===== GRID SẢN PHẨM ===== */
+.pg-grid {
+  display: grid;
+  gap: 10px; /* khoảng cách card */
+}
+
+.pg-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ===== PHÂN TRANG ===== */
+.listing-pagination {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+  .pg-grid.cols-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .listing-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pg-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .listing-page {
+    padding: 90px 12px 60px;
+  }
+
+  .pg-grid.cols-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,151 @@
+/* Overlay full màn hình */
+.wishlist-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: flex-end;
+  background: transparent;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Drawer panel hồng nhạt */
+.wishlist-drawer {
+  width: 420px;
+  height: 100vh;
+  background: #ffeaf3;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -6px 0 18px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.35s ease forwards;
+  border-left: 1px solid #ffd6e1;
+  overflow-y: auto;
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Header */
+.wishlist-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 20px 0;
+  border-bottom: 2px solid #dd4b71;
+  color: #e34393;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.wishlist-header button {
+  position: absolute;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: #d63384;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Danh sách sản phẩm */
+.wishlist-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.wishlist-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ffd6e1;
+  gap: 12px;
+}
+
+.wishlist-item img {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.wishlist-info {
+  flex: 1;
+}
+
+.wishlist-brand {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+.wishlist-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.wishlist-price {
+  font-weight: 700;
+  color: #d63384;
+  font-size: 14px;
+}
+
+/* --- HAI NÚT CÙNG HÀNG --- */
+.wishlist-btn-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* --- NÚT NHỎ GỌN --- */
+.wishlist-add-btn,
+.wishlist-buy-btn {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 18px;
+  font-weight: 600;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Thêm vào giỏ */
+.wishlist-add-btn {
+  background: #d63384;
+  color: #fff;
+}
+
+.wishlist-add-btn:hover {
+  background: #c81e74;
+}
+
+/* Mua ngay */
+.wishlist-buy-btn {
+  background: #fff;
+  border: 1px solid #d63384;
+  color: #d63384;
+}
+
+.wishlist-buy-btn:hover {
+  background: #ffd6e1;
+}

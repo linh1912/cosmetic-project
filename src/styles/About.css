@@ -1,0 +1,35 @@
+.pa-wrap {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+}
+
+.pa-title {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.pa-body {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.pa-specs {
+  max-width: 860px;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.pa-spec {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  background: #fff;
+  border: 1px solid #ffe3f2;
+  border-radius: 14px;
+  padding: 10px 16px;
+}

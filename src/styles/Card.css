@@ -1,0 +1,497 @@
+:root {
+  --pc-radius: 18px;
+  --pc-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --pc-brand: #d02a82;
+  --pc-ink: #111;
+  --pc-muted: #888;
+  font-family: "Poppins", "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+/* CARD */
+.pc-card {
+  background: #fff;
+  border-radius: var(--pc-radius);
+  box-shadow: var(--pc-shadow);
+  padding: 12px 12px 1px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-family: var(--pc-font);
+}
+
+.pc-card.hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(208, 42, 130, 0.15);
+}
+
+/* ẢNH */
+.pc-thumb {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fdf2f7;
+  margin-bottom: 10px;
+  aspect-ratio: 3 / 4;
+}
+
+.pc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.pc-card.hover:hover .pc-thumb img {
+  transform: scale(1.05);
+}
+
+/* TIM */
+.pc-like {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.pc-like svg {
+  color: var(--pc-brand);
+  font-size: 18px;
+}
+
+/* Nút Xem nhanh */
+.pc-quick {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform: translate(-50%, 50%) scale(0.9);
+  padding: 6px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, #ff7bbd, #591138);
+  color: #fff;
+  font-weight: 400;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.pc-thumb:hover .pc-quick {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 50%) scale(1);
+}
+
+/* Tên & giá */
+.pc-name {
+  font-size: 13px;
+  color: #432e2e;
+  font-weight: 520;
+  color: var(--pc-ink);
+  margin-bottom: 4px;
+}
+.pc-price-row {
+  display: flex;
+  align-items: center;
+  margin-left: 40px;
+  justify-content: space-between;
+}
+.pc-price .now {
+  font-weight: 700;
+  font-size: 14px;
+}
+.pc-price .old {
+  font-size: 12px;
+  color: var(--pc-muted);
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+/* BIẾN THỂ */
+.pc-variant-wrap {
+  margin-top: 6px;
+}
+.pc-variants {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pc-variant-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+.pc-variant-dot-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.pc-variant-label {
+  font-size: 12px;
+  color: var(--pc-ink);
+  margin-top: 4px;
+   margin-left: 70px;
+}
+
+/* SAO */
+.pc-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+   margin-left: 40px;
+}
+.pc-count {
+  font-size: 11px;
+  color: var(--pc-muted);
+}
+
+/* ================== MODAL POPUP XEM NHANH ================== */
+.qv-modal.qv-popup .ant-modal-content {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.qv {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  gap: 20px;
+  padding: 24px 2px;
+  align-items: center;
+  min-height: 430px;
+  font-family: var(--pc-font);
+  font-size: 13px;
+}
+
+/* CỘT ẢNH */
+.qv-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.qv-main-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 340px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fdf2f7;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qv-img-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Nút chuyển ảnh trái / phải */
+.qv-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+}
+.qv-arrow-left {
+  left: 8px;
+}
+.qv-arrow-right {
+  right: 8px;
+}
+.qv-arrow:hover {
+  background: #fff;
+}
+
+/* Hàng thumbnail (4 ảnh nhỏ) */
+.qv-thumb-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.qv-thumb {
+  border: none;
+  padding: 0;
+  background: transparent;
+  width: 60px;
+  height: 74px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.qv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qv-thumb.active {
+  box-shadow: 0 0 0 2px var(--pc-brand);
+}
+
+/* CỘT THÔNG TIN */
+.qv-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 0;
+}
+.qv-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pc-ink);
+  margin-bottom: 0;
+}
+.qv-price {
+  margin: 2px 0 4px;
+}
+.qv-price .now {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pc-brand);
+}
+.qv-price .old {
+  font-size: 14px;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 8px;
+}
+
+/* META ROW: sao, tim, Xuất xứ, SKU */
+.qv-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12px;
+  color: #333;
+}
+.qv-meta-count {
+  margin-left: 4px;
+}
+.qv-meta-sep {
+  margin: 0 4px;
+  color: #ddd;
+}
+.qv-meta-heart {
+  color: #d02a2a;
+}
+.qv-meta-like {
+  margin-left: 2px;
+}
+.qv-meta-label {
+  font-weight: 600;
+}
+.qv-meta-value {
+  margin-left: 2px;
+}
+
+/* BIẾN THỂ TRONG MODAL */
+.qv-variants {
+  margin: 8px 0 10px;
+}
+.qv-variant-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--pc-ink);
+}
+.qv-variant-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.qv-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.qv-dot:hover {
+  transform: scale(1.05);
+}
+.qv-dot.active {
+  border-color: var(--pc-brand);
+  box-shadow: 0 0 0 2px rgba(208, 42, 130, 0.2);
+}
+.qv-variant-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* SỐ LƯỢNG + THÊM GIỎ HÀNG CÙNG HÀNG */
+.qv-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Viên thuốc tăng giảm số lượng – nhỏ lại */
+.qv-qty-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 100px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #eee;
+  font-size: 14px;
+  font-weight: 500;
+  background: #fff;
+}
+.qv-qty-pill button {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+}
+.qv-qty-pill span {
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Nút trong modal */
+.btn-cart-main,
+.btn-buy-main {
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Thêm vào giỏ – inline với số lượng */
+.btn-cart-inline {
+  background: #000;
+  color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-cart-inline:hover {
+  background: #222;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Mua ngay – full width bên dưới */
+.btn-buy-full {
+  margin-top: 8px;
+  width: 26%;
+  background: linear-gradient(90deg, #ff7bbd, #aa1765);
+  color: #fff;
+}
+.btn-buy-full:hover {
+  background: linear-gradient(90deg, #ff8dc7, #e03891);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(208, 42, 130, 0.3);
+}
+
+/* Link chi tiết – nhỏ lại */
+.qv-detail-link {
+  margin-top: 10px;
+  border: none;
+  background: transparent;
+  color: var(--pc-brand);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  text-align: center;
+  padding: 0;
+  display: block;
+}
+.qv-detail-link:hover {
+  color: #ff4da0;
+  transform: translateY(-1px);
+}
+
+/* XÓA VIỀN */
+button,
+button:focus,
+button:active,
+button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ========== ẨN HEADER KHI MỞ QUICK VIEW ========== */
+body.hide-header .custom-header {
+  display: none !important;
+}
+
+/* ========== FULL MODAL CHE KHU VỰC HEADER ========== */
+.full-overlay .ant-modal {
+  top: 0 !important;
+  padding: 0 !important;
+}
+
+.full-overlay .ant-modal-content {
+  height: 75vh; /* modal ngắn lại */
+  margin-top: 0 !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: qv-fade-slide 0.3s ease;
+}
+
+/* Ẩn thanh trượt */
+.full-overlay .ant-modal-body {
+  height: 100%;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+.full-overlay .ant-modal-body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Animation mở modal */
+@keyframes qv-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
